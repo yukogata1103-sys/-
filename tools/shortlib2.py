@@ -82,7 +82,7 @@ def _shot(fn, html):
 
 # ---- シーン定義（実際の描画は video() の中で行う） ----
 def hook(big, top, bottom, teaser): return ("hook", big, top, bottom, teaser)
-def card(name, code, tags, icon, note): return ("card", name, code, tags, icon, note)
+def card(name, code, tags, icon, note, label="今日の会社"): return ("card", name, code, tags, icon, note, label)
 def reveal(val, fmt, unit, head, sub): return ("reveal", val, fmt, unit, head, sub)
 def bars(title, items, note): return ("bars", title, items, note)
 def flow(title, boxes, note): return ("flow", title, boxes, note)
@@ -104,7 +104,7 @@ def _render(sc, i, n, p, N):
         _, big, top, bottom, teaser = sc
         def body(scale, tz):
             return (f"<div style='margin-top:120px;transform:scale({scale});transform-origin:0 50%'>"
-                    f"<div class='h'>{top}</div><div class='big' style='font-size:230px'>{big}</div>"
+                    f"<div class='h'>{top}</div><div class='big' style='font-size:{230 if len(big)<=5 else 190}px'>{big}</div>"
                     f"<div class='h'>{bottom}</div></div>"
                     + (f"<div class='h r' style='margin-top:70px'>{teaser}</div>" if tz else ""))
         for k, s in enumerate([1.45, 1.25, 1.12, 1.04, 1.0]):
@@ -113,8 +113,8 @@ def _render(sc, i, n, p, N):
         fr.append((_shot(f"{tag}_5", _page(body(1.0, False), 0, CHIP, "")), 1.05))
         fr.append((_shot(f"{tag}_6", _page(body(1.0, True), 0, CHIP, "")), D - 0.25 - 1.05))
     elif kind == "card":
-        _, name, code, tags, icon, note = sc
-        b = (f"<div class='s'>今日の会社</div><svg width='260' height='260' viewBox='0 0 100 100' style='margin:30px 0'>{ICONS.get(icon, ICONS['building'])}</svg>"
+        _, name, code, tags, icon, note, label = sc
+        b = (f"<div class='s'>{label}</div><svg width='260' height='260' viewBox='0 0 100 100' style='margin:30px 0'>{ICONS.get(icon, ICONS['building'])}</svg>"
              f"<div class='h'>{name}</div><div class='t y'>{code}</div><div style='margin-top:24px'>"
              + "".join(f"<span class='tagp'>{t}</span>" for t in tags) + f"</div><div class='m' style='margin-top:40px'>{note}</div>")
         fr.append((_shot(f"{tag}_0", _page(b, pr, chip, nm)), D))
