@@ -178,6 +178,8 @@ def _render(sc, i, n, p, N):
 
 
 def video(p, N, scenes, out):
+    import glob
+    for f in glob.glob(os.path.join(WORK, f"{p}_[0-9][0-9]_*")): os.remove(f)  # 前回の古いコマを消す
     allf, starts, t = [], [], 0.0
     for i, sc in enumerate(scenes):
         fr = _render(sc, i, len(scenes), p, N)
